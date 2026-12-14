@@ -127,7 +127,7 @@ Sistema-MusiVenta/
 ## Capturas de pantalla
  
 ![image alt] (https://github.com/davidtumi255-dot/Sistema-MusiVenta/blob/a48840d3649c3ae8feb5c24959505d265781f974/Captura%20de%20pantalla%20(1).png)
-![image alt] ()
+![image alt] (https://github.com/davidtumi255-dot/Sistema-MusiVenta/blob/21e0c31d036a77d496dadcae52131cf00dc7a5f2/Captura%20de%20pantalla%20(3).png)
 ## Licencia
  
 Este proyecto se distribuye para uso académico. Ajuste esta sección a la licencia que corresponda (MIT, GPL u otra).
