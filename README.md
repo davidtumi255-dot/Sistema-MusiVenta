@@ -1,3 +1,4 @@
+![image alt](https://github.com/davidtumi255-dot/Sistema-MusiVenta/blob/6425f24116ed24a710a7a3cf1df579af48e225a7/logo.png)
 # MusiVenta: Sistema de ventas online para instrumentos musicales
  
 Sistema web de punto de venta (POS), inventario y tienda en línea para una tienda de instrumentos y accesorios musicales. Permite registrar ventas y cotizaciones, controlar productos, cajas, compras, movimientos de efectivo, devoluciones y kardex, y generar reportes en PDF. Además incluye una tienda en línea donde los clientes se registran, compran con carrito, confirman su pago y consultan sus compras.
