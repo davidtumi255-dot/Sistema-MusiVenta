@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SysVentas-InstMusicales | Iniciar sesión</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/tema.css">
+</head>
+<body class="login-body">
+    <main class="login-vidrio">
+        <section class="login-form">
+            <div id="ingreso" class="form-ingreso">
+            <h1>Iniciar sesión</h1>
+            <p class="sub">SysVentas - Instrumentos Musicales</p>
+
+            <p id="mensaje" class="alerta" hidden></p>
+
+            <form action="login.php" method="post">
+                <div class="campo-login">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                    <input type="text" id="usuario" name="usuario" maxlength="30" placeholder="Usuario" aria-label="Usuario" required autofocus>
+                </div>
+                <div class="campo-login">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                    <input type="password" id="clave" name="clave" placeholder="Contraseña" aria-label="Contraseña" required>
+                </div>
+                <button type="submit">Ingresar al sistema</button>
+            </form>
+                <p class="cambiar">¿No tiene cuenta? <a href="#registro" id="ir-registro">Regístrese aquí</a></p>
+            </div>
+
+            <div id="registro" class="form-registro" hidden>
+                <h1>Crear cuenta</h1>
+                <p class="sub">Regístrese como cliente</p>
+
+                <p id="mensaje-reg" class="alerta" hidden></p>
+
+                <form action="registro.php" method="post" autocomplete="off" id="form-registro">
+                  <div class="reg-grid">
+                    <div class="reg-campo"><label>Tipo de documento *</label><select name="tipo_doc" required><option value="">Seleccione una opción</option><option value="DNI">DNI</option><option value="RUC">RUC</option><option value="Carnet de extranjería">Carnet de extranjería</option><option value="Pasaporte">Pasaporte</option><option value="Otro">Otro</option></select></div>
+                    <div class="reg-campo"><label>Número de documento *</label><input type="text" name="documento" maxlength="35" required></div>
+                    <div class="reg-campo"><label>Teléfono</label><input type="text" name="telefono" maxlength="20"></div>
+                    <div class="reg-campo"><label>Nombres *</label><input type="text" name="nombres" maxlength="50" required></div>
+                    <div class="reg-campo"><label>Apellidos *</label><input type="text" name="apellidos" maxlength="50" required></div>
+                    <div class="reg-campo completo"><span class="reg-seccion">Género</span>
+                        <div class="reg-radios">
+                            <label><input type="radio" name="genero" value="Masculino" required> Masculino</label>
+                            <label><input type="radio" name="genero" value="Femenino" required> Femenino</label>
+                        </div>
+                    </div>
+                    <div class="reg-campo completo"><span class="reg-seccion">Información de la cuenta</span></div>
+                    <div class="reg-campo"><label>Nombre de usuario *</label><input type="text" name="usuario" maxlength="30" pattern="[A-Za-z0-9._-]{4,30}" title="De 4 a 30 caracteres: letras, números, punto, guion o guion bajo" required></div>
+                    <div class="reg-campo"><label>Email</label><input type="email" name="email" maxlength="50"></div>
+                    <div class="reg-campo"><label>Contraseña *</label><input type="password" name="clave" minlength="8" required></div>
+                    <div class="reg-campo"><label>Repetir contraseña *</label><input type="password" name="clave2" minlength="8" required></div>
+                  </div>
+                    <button type="submit">Registrarme</button>
+                </form>
+                <p class="cambiar">¿Ya tiene cuenta? <a href="#" id="ir-ingreso">Iniciar sesión</a></p>
+            </div>
+        </section>
+
+        <aside class="login-bienvenida">
+            <img src="img/logo_transparente.png" alt="Logo de MusiVenta" class="login-logo">
+            <h2>¡Bienvenido<br>de nuevo!</h2>
+            <p>Para mantenerse conectado con nosotros, inicie sesión con sus datos personales.</p>
+        </aside>
+    </main>
+
+    <script>
+        // login.php y registro.php regresan aquí con ?error=... si algo sale mal
+        const error = new URLSearchParams(window.location.search).get('error');
+        const textos = {
+            vacio: 'Complete usuario y contraseña.',
+            credenciales: 'Usuario o contraseña incorrectos.',
+            inactiva: 'Esta cuenta está inactiva. Consulte con el administrador.'
+        };
+        const textosReg = {
+            reg_vacio: 'Complete todos los campos obligatorios (*).',
+            reg_tipo: 'Seleccione un tipo de documento.',
+            reg_doc: 'El número de documento es obligatorio (máximo 35 caracteres).',
+            reg_doc_existe: 'Ya existe una cuenta con ese número de documento.',
+            reg_tel: 'El teléfono es demasiado largo (máximo 20 caracteres).',
+            reg_genero: 'Seleccione el género.',
+            reg_largo: 'Los nombres y apellidos no pueden pasar de 50 caracteres.',
+            reg_usuario: 'El usuario debe tener de 4 a 30 caracteres (letras, números, punto, guion o guion bajo).',
+            reg_email: 'El correo no es válido.',
+            reg_clave: 'La contraseña debe tener al menos 8 caracteres.',
+            reg_clave2: 'Las contraseñas no coinciden.',
+            reg_existe: 'Ese nombre de usuario ya está en uso. Elija otro.',
+            reg_email_usado: 'Ese correo ya está registrado.',
+            reg_error: 'No se pudo crear la cuenta. Intente de nuevo.'
+        };
+        const ingreso = document.getElementById('ingreso');
+        const registro = document.getElementById('registro');
+        function mostrar(registrando) {
+            ingreso.hidden = registrando;
+            registro.hidden = !registrando;
+            // al registrarse, el formulario ocupa todo el cuadro
+            document.querySelector('.login-vidrio').classList.toggle('modo-registro', registrando);
+        }
+        // Las contraseñas se comparan antes de enviar, para no perder lo escrito
+        document.getElementById('form-registro').addEventListener('submit', function (e) {
+            if (this.clave.value !== this.clave2.value) {
+                e.preventDefault();
+                const caja = document.getElementById('mensaje-reg');
+                caja.textContent = textosReg.reg_clave2;
+                caja.hidden = false;
+                this.clave2.focus();
+            }
+        });
+        document.getElementById('ir-registro').addEventListener('click', e => { e.preventDefault(); mostrar(true); });
+        document.getElementById('ir-ingreso').addEventListener('click', e => { e.preventDefault(); mostrar(false); });
+
+        if (error && textosReg[error]) {
+            mostrar(true);
+            const caja = document.getElementById('mensaje-reg');
+            caja.textContent = textosReg[error];
+            caja.hidden = false;
+        } else if (error && textos[error]) {
+            const caja = document.getElementById('mensaje');
+            caja.textContent = textos[error];
+            caja.hidden = false;
+        }
+    </script>
+</body>
+</html>

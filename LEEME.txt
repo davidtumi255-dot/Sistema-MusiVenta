@@ -1,0 +1,134 @@
+==============================================================================
+ MUSIVENTA (SysVentas) - Sistema de ventas para tienda de instrumentos musicales
+==============================================================================
+ Hecho en PHP + MySQL. Funciona en XAMPP (Windows) sin instalar nada más.
+ Moneda: soles (S/)   |   Impuesto: IGV 18%
+
+------------------------------------------------------------------------------
+ 1. QUÉ NECESITA
+------------------------------------------------------------------------------
+ - XAMPP con Apache y MySQL (MariaDB) encendidos.
+ - Un navegador (Chrome, Edge o Firefox).
+ - Los datos de conexión ya vienen listos para XAMPP (archivo php1/conexion.php):
+       servidor: localhost    usuario: root    contraseña: (vacía)    base: ventas
+   Si su MySQL tiene otra contraseña, cámbiela en php1/conexion.php.
+
+------------------------------------------------------------------------------
+ 2. INSTALACIÓN (3 pasos)
+------------------------------------------------------------------------------
+ PASO 1 - Base de datos
+   a) Abra http://localhost/phpmyadmin
+   b) Si ya existe una base llamada "ventas", elimínela (Eliminar base de datos).
+      OJO: se pierden los datos que tenga.
+   c) Vaya a "Importar", elija el archivo  base_de_datos/ventas_completo.sql
+      y pulse "Importar". Es UN solo archivo y crea la base con todos los módulos.
+
+ PASO 2 - Archivos del sistema
+   Copie la carpeta "Sistema-MusiVenta" dentro de  C:\xampp\htdocs\
+   (si ya tenía una versión anterior, reemplace los archivos).
+
+   NOTA: los archivos PHP están en las carpetas "php1" y "php2". Copie también el archivo
+   oculto ".htaccess", que permite que se abran con las mismas direcciones.
+
+ PASO 3 - Entrar al sistema
+   Abra en el navegador:  http://localhost/Sistema-MusiVenta/
+   Si venía de una versión anterior, cierre sesión y vuelva a entrar para que el
+   sistema reconozca su cargo.
+
+ Si alguna página muestra "columna desconocida" o "tabla no existe", la base no se
+ importó completa: elimínela y vuelva a importar ventas_completo.sql.
+
+------------------------------------------------------------------------------
+ 3. USUARIOS PARA ENTRAR
+------------------------------------------------------------------------------
+ ADMINISTRADORES (acceso total al panel)
+   - naveyink   (administrador principal)
+   - admin      (administrador secundario)
+   Las contraseñas son las que usted definió al pedir la entrega.
+
+
+ IMPORTANTE: antes de usar el sistema con clientes reales, cambie las contraseñas
+ desde  Configuraciones > Actualizar cuenta  y elimine los usuarios de ejemplo que
+ no necesite.
+
+------------------------------------------------------------------------------
+ 4. DATOS QUE VIENEN CARGADOS
+------------------------------------------------------------------------------
+ - 6 categorías: Cuerdas, Viento de madera, Viento de metal, Percusión, Teclados y
+   Accesorios y repuestos.
+ - 58 productos (38 instrumentos y 20 accesorios), con marca, modelo, precios de
+   compra / venta / mayoreo, stock y garantía. Los precios son referenciales:
+ 
+ - Registros de ejemplo (de 5 a 10 por tabla) en cajas, clientes, usuarios,
+   proveedores, compras, ventas, cotizaciones, movimientos y devoluciones, para
+   probar cada módulo desde el primer día.
+
+------------------------------------------------------------------------------
+ 5. MÓDULOS PARA EL PERSONAL (administradores y cajeros)
+------------------------------------------------------------------------------
+ - Usuarios, Clientes, Cajas, Categorías, Proveedores y Productos
+   (con foto, detalle, stock mínimo, vencimiento y más vendidos).
+ - Compras a proveedores.
+ - Ventas: punto de venta (POS), mayoreo, contado, crédito, pendientes de pago,
+   anuladas, registro de pagos, detalle y ticket imprimible.
+ - Cotizaciones.
+ - Movimientos: entradas y retiros de efectivo; actualizan el efectivo de la caja.
+ - Devoluciones: se registran con el botón "Devolver" dentro del detalle de una
+   venta (cualquier usuario) o de una compra (solo administrador). Una venta con
+   devoluciones ya no se puede anular.
+ - Kardex: se calcula solo con las compras, ventas y devoluciones registradas.
+ - Reportes: se generan en PDF y se abren en una pestaña nueva.
+ - Configuraciones: datos de la empresa y actualizar cuenta.
+
+------------------------------------------------------------------------------
+ 6. TIENDA EN LÍNEA PARA CLIENTES
+------------------------------------------------------------------------------
+ REGISTRO
+   - En el login hay un enlace "Regístrese aquí": cualquier persona crea su cuenta
+     y entra de una vez.
+   - La cuenta se guarda SIEMPRE con cargo "Cliente" (no se puede elegir) y se crea
+     también su ficha en la tabla de clientes.
+
+ QUÉ VE EL CLIENTE
+   - Un menú y un panel propios: Productos, Categorías, Carrito/Compra,
+     Mis compras y Devoluciones.
+   - Las páginas de administración (usuarios, cajas, reportes, etc.) no se le abren.
+
+ CÓMO COMPRA
+   1. Agrega productos al carrito.
+   2. Pulsa "Continuar al pago".
+   3. En la pantalla de pago ve el resumen (subtotal, IGV, descuento y total),
+      escribe cuánto paga (debe cubrir el total), ve el cambio y puede dejar un
+      comentario. Luego pulsa "Confirmar pago".
+   4. En "Mis compras" puede abrir "Ver ticket de pago" (se abre en otra pestaña,
+      listo para imprimir). Solo ve sus propias compras.
+
+ DEVOLUCIONES
+   - El cliente las pide desde "Mis compras".
+   - Las compras y devoluciones de la tienda se registran en la caja
+     "Tienda en línea" (se crea sola) y aparecen en el panel del personal
+     (Ventas, Devoluciones, Kardex y Reportes).
+
+------------------------------------------------------------------------------
+ 7. CONSEJOS ANTES DE USARLO EN SERIO
+------------------------------------------------------------------------------
+ - Cambie todas las contraseñas de ejemplo.
+ - Revise precios y stock de los productos.
+ - Borre los registros de prueba que no necesite (ventas, compras, clientes y
+   usuarios de ejemplo).
+------------------------------------------------------------------------------
+ CONCLUSIÓN
+------------------------------------------------------------------------------
+ MusiVenta es un sistema de ventas completo para una tienda de instrumentos
+ musicales, listo para usar en XAMPP. Sirve a dos tipos de usuario:
+
+   - El personal (administradores y cajeros) controla todo el negocio: usuarios,
+     cajas, productos, compras, ventas al contado, al crédito y por mayoreo,
+     cotizaciones, movimientos de caja, devoluciones, kardex y reportes en PDF.
+   - Los clientes se registran solos, compran en la tienda en línea con carrito,
+     confirmación de pago y ticket, y piden devoluciones desde "Mis compras".
+
+ Se entrega con 6 categorías, 58 productos y registros de ejemplo en todas las
+ tablas para poder probar cada módulo desde el primer día. Antes de usarlo con
+ clientes reales, ajuste precios y stock, cambie las contraseñas de ejemplo y
+ borre los datos de prueba que no necesite.

@@ -1,0 +1,13 @@
+# Los archivos PHP están en las carpetas php1/ y php2/, pero las direcciones no cambian:
+# http://localhost/Sistema-MusiVenta/panel.php ejecuta php1/panel.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} ^(.*)/([^/]+\.php)$
+    RewriteCond %1/php1/%2 -f
+    RewriteRule ^([A-Za-z0-9_]+\.php)$ php1/$1 [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} ^(.*)/([^/]+\.php)$
+    RewriteCond %1/php2/%2 -f
+    RewriteRule ^([A-Za-z0-9_]+\.php)$ php2/$1 [L]
+</IfModule>
