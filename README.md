@@ -85,7 +85,6 @@ La base de datos incluye 6 categorías (Cuerdas, Viento de madera, Viento de met
  
 Cierre sesión desde la barra superior al terminar. Si cambia el cargo de un usuario, pídale que vuelva a iniciar sesión para que el cambio tenga efecto.
  
-> Por seguridad, cambie las contraseñas de ejemplo y borre los registros de prueba que no necesite antes de usar el sistema con datos reales.
  
 ## Solución de problemas
  
